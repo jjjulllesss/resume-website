@@ -116,7 +116,12 @@ const resumeData = {
             title: "Build the DevFest Concierge: Live, with Google CX Agent Studio",
             details: "Workshop at DevFest Paris on 27 November 2026, 10:35–12:15, Salle 0.3, in French. In 90 minutes, participants build a multi-agent assistant that answers questions from DevFest attendees on CX Agent Studio: specialized agents connected to tools and external data, instructions generated in seconds, quality evaluation, and live monitoring. They leave with an agent deployed on their GCP project.",
             date: "2026-11-27",
-            link: "https://devfest.gdgparis.fr/"
+            link: "https://devfest.gdgparis.fr/",
+            resources: [
+                { label: "Workshop presentation", url: "https://jjjulllesss.github.io/devfest-2026/presentation/introduction.html" },
+                { label: "Participant guide", url: "https://jjjulllesss.github.io/devfest-2026/" },
+                { label: "Workshop repository", url: "https://github.com/jjjulllesss/devfest-2026" }
+            ]
         },
         {
             type: "certification",
