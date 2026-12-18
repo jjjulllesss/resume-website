@@ -197,7 +197,8 @@ function App() {
             title: activity.title,
             details: activity.details || '',
             date: activity.date || '',
-            link: activity.link || null
+            link: activity.link || null,
+            resources: activity.resources
           })
         })
       }
@@ -569,6 +570,23 @@ function App() {
                         <p className="text-sm text-muted-foreground">
                           {activity.details}
                         </p>
+                      )}
+                      {activity.resources?.length > 0 && (
+                        <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                          {activity.resources.map(({ label, url }) => (
+                            <li key={url}>
+                              <a
+                                href={url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 underline"
+                              >
+                                {label}
+                                <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
                       )}
                     </div>
                   ))}
