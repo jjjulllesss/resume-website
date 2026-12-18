@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     react(),
     Sitemap({
-      hostname: 'https://jules.sh',
+      hostname: 'https://www.jules.sh',
       dynamicRoutes: [],
       generateRobotsTxt: false
     })
