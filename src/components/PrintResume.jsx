@@ -1,5 +1,4 @@
 import React from 'react'
-import { resumeData } from '../../data.js'
 import './print-resume.css'
 
 const selectedCredentials = [
@@ -12,8 +11,8 @@ const selectedCredentials = [
 
 const website = 'https://www.jules.sh/'
 
-export default function PrintResume() {
-  const { name, role, location, bio, cvProfile, expertise, career, education, socialLinks, activities } = resumeData
+export default function PrintResume({ resume }) {
+  const { name, role, location, bio, cvProfile, expertise, career, education, socialLinks, activities } = resume
   const email = socialLinks.find(link => link.platform === 'Email')
   const linkedIn = socialLinks.find(link => link.platform === 'LinkedIn')
   const educationByDegree = new Map()

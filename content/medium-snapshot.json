@@ -1,0 +1,26 @@
+{
+  "username": "j.mermethusson",
+  "posts": [
+    {
+      "type": "blog-post",
+      "title": "Climbing High with AI: Building a 14ers Guide with ChatGPT Apps and MCP",
+      "details": "Standard LLMs are trained on a specific corpus of data, which means their knowledge is static. To give them access to fresh data or allow them to perf…",
+      "date": "2025-11-26T03:32:07.000Z",
+      "link": "https://medium.com/@j.mermethusson/climbing-high-with-ai-building-a-14ers-guide-with-chatgpt-apps-and-mcp-b482efe9602e"
+    },
+    {
+      "type": "blog-post",
+      "title": "Video Subtitle Generation Reimagined with Google Gemini 2.0",
+      "details": "Imagine watching a captivating video, but you can’t hear the audio clearly, or you are in a place where you cannot enable the sound.",
+      "date": "2025-04-24T20:34:00.000Z",
+      "link": "https://medium.com/@j.mermethusson/video-subtitle-generation-reimagined-with-google-gemini-2-0-65f233b6584d"
+    },
+    {
+      "type": "blog-post",
+      "title": "Multi-Cloud Madness",
+      "details": "A Cloud Guru offers challenges every quarter. They allow you to play with real-world use cases and discover new aspects of cloud technologies.",
+      "date": "2021-12-31T12:10:50.000Z",
+      "link": "https://medium.com/@j.mermethusson/multi-cloud-madness-9c172422247d"
+    }
+  ]
+}

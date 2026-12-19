@@ -1,25 +1,20 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import ErrorBoundary from './components/ErrorBoundary.jsx'
-import './index.css'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { injectSpeedInsights } from '@vercel/speed-insights'
+import ResumePage from './ResumePage.jsx'
+import { createResume } from './lib/resume.js'
+import mediumSnapshot from '../content/medium-snapshot.json'
+import './index.css'
 
-// Inject Vercel Speed Insights
-injectSpeedInsights()
+const root = document.getElementById('root')
+const initialPosts = document.getElementById('medium-posts')
+const posts = initialPosts ? JSON.parse(initialPosts.textContent) : mediumSnapshot.posts
+const page = <ResumePage resume={createResume(posts)} />
 
-const rootElement = document.getElementById('root')
-
-if (!rootElement) {
-  throw new Error('Root element not found')
+if (initialPosts) {
+  hydrateRoot(root, page)
+} else {
+  createRoot(root).render(page)
 }
 
-const root = ReactDOM.createRoot(rootElement)
-
-root.render(
-  <React.StrictMode>
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  </React.StrictMode>
-)
+injectSpeedInsights()

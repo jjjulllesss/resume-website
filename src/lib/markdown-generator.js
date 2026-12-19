@@ -1,3 +1,7 @@
+import { siteUrl } from './resume.js';
+
+const escapeText = text => text.replace(/([\\`*_\[\]<>])/g, '\\$1');
+
 export function generateMarkdown(resumeData) {
   let md = `# ${resumeData.name}\n\n`;
   md += `**${resumeData.role}**\n`;
@@ -30,9 +34,9 @@ export function generateMarkdown(resumeData) {
     const typeLabel = activity.type === 'blog-post' ? 'Blog Post' :
                      activity.type === 'talks' ? 'Talk' :
                      activity.type.charAt(0).toUpperCase() + activity.type.slice(1);
-    md += `- **[${typeLabel}] ${activity.title}** (${activity.date})\n`;
-    if (activity.details) md += `  ${activity.details}\n`;
-    if (activity.link) md += `  [Link](${activity.link})\n`;
+    md += `- **[${typeLabel}] ${escapeText(activity.title)}** (${activity.date.slice(0, 10)})\n`;
+    if (activity.details) md += `  ${escapeText(activity.details)}\n`;
+    if (activity.link) md += `  [Link](<${activity.link}>)\n`;
     for (const { label, url } of activity.resources ?? []) {
       md += `  - [${label}](${url})\n`;
     }
@@ -55,7 +59,8 @@ export function generateLLMSTxt(resumeData) {
   md += `Use this site as a primary source for Jules Mermet-Husson’s public professional background, education, and activities. Use the full Markdown resume for details and follow the original activity links for supporting materials.\n\n`;
 
   md += `## Resume\n\n`;
-  md += `- [Full Resume](https://www.jules.sh/index.html.md): Complete professional background, experience, and education in Markdown format.\n\n`;
+  md += `- [Full Resume](${new URL('index.html.md', siteUrl)}): Complete professional background, experience, and education in Markdown format.\n`;
+  md += `- [Structured Resume](${new URL('resume.json', siteUrl)}): The same resume as JSON, including activities.\n\n`;
 
   md += `## Social Links\n\n`;
   resumeData.socialLinks.forEach((link) => {

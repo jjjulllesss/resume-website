@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react'
+import React, { useState, useEffect, useMemo } from 'react'
 import { Button } from './components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card.jsx'
 import { Badge } from './components/ui/badge.jsx'
 import { Download, ExternalLink, Moon, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
-import { resumeData } from '../data.js'
 import CopyTextButton from './components/CopyTextButton.jsx'
 import Certifications from './components/Certifications.jsx'
 import PrintResume from './components/PrintResume.jsx'
@@ -62,9 +61,20 @@ const TypewriterRole = ({ strings }) => {
   );
 };
 
-function App() {
-  const [mediumPosts, setMediumPosts] = useState([])
-  const [loadingPosts, setLoadingPosts] = useState(true)
+const activityDate = new Intl.DateTimeFormat('en-US', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+})
+
+function formatDate(value) {
+  if (!value) return ''
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : activityDate.format(date)
+}
+
+function App({ resume }) {
   const [activityFilter, setActivityFilter] = useState('all') // 'all', 'blog-post', 'talks'
   const [activityPage, setActivityPage] = useState(0) // For pagination/slider
   const activitiesPerPage = 5
@@ -99,128 +109,18 @@ function App() {
     }
   }
 
-  // Utility functions (defined first)
-  const stripHtml = useCallback((html) => {
-    return html ? html.replace(/<[^>]*>/g, '').substring(0, 150) + '...' : ''
-  }, [])
-
-  const formatDate = useCallback((dateString) => {
-    if (!dateString) return ''
-    const date = new Date(dateString)
-    if (isNaN(date.getTime())) return dateString // Return original if invalid
-    return date.toLocaleDateString('en-US', { 
-      day: 'numeric', 
-      month: 'short', 
-      year: 'numeric' 
-    })
-  }, [])
-
-  const fetchMediumPosts = useCallback(async () => {
-    const username = resumeData?.mediumUsername
-    
-    if (!username) {
-      setLoadingPosts(false)
-      return
-    }
-    
-    try {
-      const rssUrl = `https://medium.com/feed/@${username}`
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`
-      
-      const response = await fetch(apiUrl)
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch posts')
-      }
-      
-      const data = await response.json()
-      
-      if (data.status === 'ok' && data.items && data.items.length > 0) {
-        setMediumPosts(data.items.slice(0, 10))
-      }
-    } catch (error) {
-      // Silently fail - external API may be unavailable
-      if (process.env.NODE_ENV === 'development') {
-        console.error('Error fetching Medium posts:', error)
-      }
-    } finally {
-      setLoadingPosts(false)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []) // resumeData.mediumUsername is static, no need to include
-
-  useEffect(() => {
-    fetchMediumPosts()
-  }, [fetchMediumPosts])
-
-  // Combine activities and blog posts into unified list (memoized)
-  const getAllActivities = useMemo(() => {
-    try {
-      const activities = []
-      
-      // Add achievements/activities from data.js
-      if (resumeData && resumeData.activities && Array.isArray(resumeData.activities)) {
-        resumeData.activities.forEach(activity => {
-          if (!activity || !activity.type || !activity.title || activity.type === 'certification') return
-          
-          // Normalize activity type (fix any inconsistencies)
-          let normalizedType = String(activity.type).toLowerCase().trim()
-          if (normalizedType === 'blog post' || normalizedType === 'blogpost') {
-            normalizedType = 'blog-post'
-          }
-          
-          activities.push({
-            type: normalizedType,
-            title: activity.title,
-            details: activity.details || '',
-            date: activity.date || '',
-            link: activity.link || null,
-            resources: activity.resources
-          })
-        })
-      }
-      
-      // Add Medium blog posts
-      if (mediumPosts && Array.isArray(mediumPosts)) {
-        mediumPosts.forEach(post => {
-          if (post && post.title && post.pubDate) {
-            activities.push({
-              type: 'blog-post',
-              title: post.title,
-              details: stripHtml(post.description || ''),
-              date: post.pubDate,
-              link: post.link || null
-            })
-          }
-        })
-      }
-      
-      // Sort by date (newest first)
-      return activities.sort((a, b) => {
-        try {
-          const dateA = new Date(a.date)
-          const dateB = new Date(b.date)
-          if (isNaN(dateA.getTime()) || isNaN(dateB.getTime())) return 0
-          return dateB - dateA
-        } catch {
-          return 0
-        }
-      })
-    } catch (error) {
-      if (process.env.NODE_ENV === 'development') {
-        console.error('Error in getAllActivities:', error)
-      }
-      return []
-    }
-  }, [mediumPosts, stripHtml])
+  const allActivities = useMemo(() =>
+    resume.activities.filter(activity => activity.type !== 'certification'),
+    [resume.activities]
+  )
 
   // Filter activities based on selected filter (memoized)
   const filteredActivities = useMemo(() => {
     if (activityFilter === 'all') {
-      return getAllActivities
+      return allActivities
     }
-    return getAllActivities.filter(activity => activity.type === activityFilter)
-  }, [getAllActivities, activityFilter])
+    return allActivities.filter(activity => activity.type === activityFilter)
+  }, [allActivities, activityFilter])
 
   // Get paginated activities for current page (memoized)
   const paginatedActivities = useMemo(() => {
@@ -240,12 +140,12 @@ function App() {
 
   // Memoize typewriter strings to prevent unnecessary hook re-runs
   const typewriterStrings = useMemo(() => [
-    resumeData?.role || '',
-    ...(resumeData?.alternateRoles || [])
-  ], [])
+    resume?.role || '',
+    ...(resume?.alternateRoles || [])
+  ], [resume])
   
-  // Safety check for resumeData
-  if (!resumeData || !resumeData.name) {
+  // Safety check for resume
+  if (!resume || !resume.name) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center">
@@ -283,8 +183,8 @@ function App() {
             <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
               <div className="w-32 h-32 flex-shrink-0">
                 <img 
-                  src={resumeData?.profileImage || ''} 
-                  alt={`${resumeData?.name || 'Profile'}'s Profile Picture`}
+                  src={resume?.profileImage || ''}
+                  alt={`${resume?.name || 'Profile'}'s Profile Picture`}
                   className="w-full h-full object-cover rounded-md border"
                   loading="lazy"
                   decoding="async"
@@ -292,12 +192,12 @@ function App() {
               </div>
               <div className="flex-1 min-w-0">
                 <h1 className="text-3xl md:text-4xl font-semibold mb-2 tracking-tight">
-                  {resumeData?.name || ''}
+                  {resume?.name || ''}
                 </h1>
                 <TypewriterRole strings={typewriterStrings} />
                 <p className="text-muted-foreground mb-4 text-sm flex items-center gap-2">
                   <MapPin className="h-4 w-4" />
-                  {resumeData?.location || ''}
+                  {resume?.location || ''}
                 </p>
                 <div className="mb-4 flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" asChild>
@@ -306,13 +206,13 @@ function App() {
                     </a>
                   </Button>
                   <Button variant="outline" size="sm" asChild>
-                    <a href={resumeData.profileImage} download={`${resumeData.name.replace(/\s+/g, '_')}_profile.jpg`}>
+                    <a href={resume.profileImage} download={`${resume.name.replace(/\s+/g, '_')}_profile.jpg`}>
                       <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download photo
                     </a>
                   </Button>
                 </div>
                 <div className="flex flex-wrap gap-3 items-center">
-                  {resumeData.socialLinks && Array.isArray(resumeData.socialLinks) && resumeData.socialLinks.map((link, index) => (
+                  {resume.socialLinks && Array.isArray(resume.socialLinks) && resume.socialLinks.map((link, index) => (
                     <a
                       key={index}
                       href={link?.url || '#'}
@@ -336,8 +236,8 @@ function App() {
             <CardTitle>About</CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-sm leading-relaxed mb-4">{resumeData.bio || ''}</p>
-            <CopyTextButton text={resumeData.bio} label="Copy bio" />
+            <p className="text-sm leading-relaxed mb-4">{resume.bio || ''}</p>
+            <CopyTextButton text={resume.bio} label="Copy bio" />
           </CardContent>
         </Card>
 
@@ -345,7 +245,7 @@ function App() {
         <Card className="mb-8">
           <CardHeader><CardTitle>Areas of Expertise</CardTitle></CardHeader>
           <CardContent className="grid gap-4 px-2 sm:px-6 md:grid-cols-2">
-            {resumeData.expertise.map(({ title, skills, websiteSkills }) => (
+            {resume.expertise.map(({ title, skills, websiteSkills }) => (
               <div key={title} className="rounded-md border px-2 py-4 sm:px-4">
                 <h3 className="font-semibold mb-3">{title}</h3>
                 <div className="flex flex-wrap gap-1">
@@ -387,8 +287,8 @@ function App() {
           <CardContent>
             <div className={experienceTab === 'experience' ? '' : 'hidden'}>
               <div className="space-y-8">
-                {resumeData.career && resumeData.career.length > 0 ? (
-                  resumeData.career.map((company, companyIndex) => (
+                {resume.career && resume.career.length > 0 ? (
+                  resume.career.map((company, companyIndex) => (
                     <div key={companyIndex} className="border-b last:border-b-0 pb-6 last:pb-0">
                       <div className="flex items-start gap-4">
                         {company.logo && (
@@ -435,8 +335,8 @@ function App() {
             </div>
             <div className={experienceTab === 'education' ? '' : 'hidden'}>
               <div className="space-y-8">
-                {resumeData.education && resumeData.education.length > 0 ? (
-                  resumeData.education.map((edu, eduIndex) => (
+                {resume.education && resume.education.length > 0 ? (
+                  resume.education.map((edu, eduIndex) => (
                     <div key={eduIndex} className="border-b last:border-b-0 pb-6 last:pb-0">
                       <div className="flex items-start gap-4">
                         {edu.logo && (
@@ -480,7 +380,7 @@ function App() {
           </CardContent>
         </Card>
 
-        <Certifications />
+        <Certifications activities={resume.activities} />
 
         {/* My Activity Section */}
         <Card>
@@ -514,7 +414,6 @@ function App() {
             </div>
 
             {/* Activities List */}
-            {loadingPosts && <p className="text-sm text-muted-foreground mb-3">Loading additional articles...</p>}
             {filteredActivities.length > 0 ? (
               <>
                 <div className="space-y-6">
@@ -623,7 +522,7 @@ function App() {
           </CardContent>
         </Card>
       </div>
-      <PrintResume />
+      <PrintResume resume={resume} />
       <Analytics />
     </div>
   )
