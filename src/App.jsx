@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './com
 import { Badge } from './components/ui/badge.jsx'
 import { Download, Copy, Check, ExternalLink, Moon, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { resumeData } from '../data.js'
+import PrintResume from './components/PrintResume.jsx'
 import { Analytics } from '@vercel/analytics/react'
 
 // Typewriter hook for the role/title cycling effect
@@ -282,8 +283,8 @@ function App() {
   }
   
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <div className="min-h-screen bg-background print:min-h-0 print:bg-white">
+      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12 print:hidden">
         {/* Header Section */}
         <Card className="mb-8 border-b relative">
           <CardContent className="pt-6">
@@ -332,9 +333,11 @@ function App() {
                   <MapPin className="h-4 w-4" />
                   {resumeData?.location || ''}
                 </p>
-                <div className="mb-4 print:hidden">
-                  <Button variant="outline" size="sm" onClick={() => window.print()}>
-                    <Download className="mr-2 h-4 w-4" /> Print / Save CV as PDF
+                <div className="mb-4">
+                  <Button variant="outline" size="sm" asChild>
+                    <a href="/Jules_Mermet-Husson_CV.pdf" download>
+                      <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download CV (PDF)
+                    </a>
                   </Button>
                 </div>
                 <div className="flex flex-wrap gap-3 items-center">
@@ -446,7 +449,7 @@ function App() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className={experienceTab === 'experience' ? '' : 'hidden print:block'}>
+            <div className={experienceTab === 'experience' ? '' : 'hidden'}>
               <div className="space-y-8">
                 {resumeData.career && resumeData.career.length > 0 ? (
                   resumeData.career.map((company, companyIndex) => (
@@ -489,8 +492,7 @@ function App() {
                 )}
               </div>
             </div>
-            <div className={experienceTab === 'education' ? '' : 'hidden print:block'}>
-              <h3 className="hidden print:block font-semibold mb-4 mt-6">Education</h3>
+            <div className={experienceTab === 'education' ? '' : 'hidden'}>
               <div className="space-y-8">
                 {resumeData.education && resumeData.education.length > 0 ? (
                   resumeData.education.map((edu, eduIndex) => (
@@ -537,13 +539,8 @@ function App() {
           </CardContent>
         </Card>
 
-        {/* Print-only complete activity list */}
-        <section className="hidden print:block">
-          <h2 className="text-xl font-semibold mb-3">Activities</h2>
-          {getAllActivities.map(activity => <article key={activity.title + activity.date} className="mb-3 break-inside-avoid"><h3 className="font-semibold">{activity.title} — {formatDate(activity.date)}</h3><p className="text-sm">{activity.details}</p>{activity.link && <p className="text-xs break-all">{activity.link}</p>}</article>)}
-        </section>
         {/* My Activity Section */}
-        <Card className="print:hidden">
+        <Card>
           <CardHeader>
             <CardTitle>My Activity</CardTitle>
           </CardHeader>
@@ -581,7 +578,7 @@ function App() {
             </div>
 
             {/* Activities List */}
-            {loadingPosts && <p className="text-sm text-muted-foreground print:hidden mb-3">Loading additional articles...</p>}
+            {loadingPosts && <p className="text-sm text-muted-foreground mb-3">Loading additional articles...</p>}
             {filteredActivities.length > 0 ? (
               <>
                 <div className="space-y-6">
@@ -690,6 +687,7 @@ function App() {
           </CardContent>
         </Card>
       </div>
+      <PrintResume />
       <Analytics />
     </div>
   )

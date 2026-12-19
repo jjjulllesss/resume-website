@@ -30,7 +30,7 @@ const resumeData = {
     bio: "Senior Cloud & AI Architect at Valtech, helping enterprises turn complex business challenges into scalable cloud and AI solutions. I design and deliver Google Cloud architectures, agentic AI systems and modern platforms, combining hands-on engineering with technical advisory and pre-sales experience. My background spans multi-cloud infrastructure, Kubernetes, Terraform and FinOps, with international experience in France and the United States.",
     
     expertise: [
-        { title: "Agentic AI", skills: ["AI agents", "Gemini", "Vertex AI", "MCP", "RAG", "Evaluation"] },
+        { title: "Agentic AI", skills: ["AI agents", "Gemini", "Gemini Agent Platform (Vertex AI)", "MCP", "RAG", "Evaluation"] },
         { title: "Cloud Architecture", skills: ["Google Cloud", "AWS", "Oracle Cloud", "Networking", "Cloud migrations"] },
         { title: "Platform Engineering", skills: ["Kubernetes", "Terraform", "Infrastructure as Code", "Automation"] },
         { title: "Business & Strategy", skills: ["FinOps", "Pre-sales", "Technical advisory", "Workshops"] }
@@ -38,7 +38,8 @@ const resumeData = {
     projects: [
         { title: "Colorado 14ers MCP App", description: "An MCP server for exploring Colorado mountain peaks, routes and weather through interactive ChatGPT widgets.", technologies: ["MCP", "Python", "React", "TypeScript"], links: [{ label: "GitHub", url: "https://github.com/jjjulllesss/14ers-mcp-openai-apps" }] },
         { title: "DevFest Concierge", description: "A hands-on workshop for building a multi-agent conference assistant with Google CX Agent Studio, including external tools and evaluation.", technologies: ["Google Cloud", "CX Agent Studio", "Agentic AI"], links: [{ label: "Workshop guide", url: "https://jjjulllesss.github.io/devfest-2026/" }, { label: "GitHub", url: "https://github.com/jjjulllesss/devfest-2026" }] },
-        { title: "AI-powered video subtitling", description: "At Ateme, built a video subtitling workflow using Gemini models on Vertex AI.", technologies: ["Gemini", "Vertex AI", "Media"], links: [{ label: "Google Cloud customer story", url: "https://cloud.google.com/customers/ateme" }] }
+        { title: "AI-powered video subtitling", description: "At Ateme, built a video subtitling workflow using Gemini models on Gemini Agent Platform (Vertex AI).", technologies: ["Gemini", "Gemini Agent Platform (Vertex AI)", "Media"], links: [{ label: "Google Cloud customer story", url: "https://cloud.google.com/customers/ateme" }] },
+        { title: "Wake Up Cloud", description: "A Python tool that scales Kubernetes node groups down during off-hours and restores their previous capacity on Amazon EKS and Google Kubernetes Engine.", technologies: ["Python", "Kubernetes", "AWS", "Google Cloud", "FinOps"], links: [{ label: "GitHub", url: "https://github.com/jjjulllesss/wake-up-cloud" }] }
     ],
 
     // Career History
@@ -62,7 +63,7 @@ const resumeData = {
                 {
                     "position": "Global Cloud Solutions Architect",
                     "period": "2023 - 2026",
-                    "description": "Lead cloud architecture and AI initiatives for strategic customers across AWS, GCP, and Oracle Cloud. Designed reference architectures, strengthened technical partnerships, and built a subtitling workflow using Gemini models on Vertex AI. Drove 30% annual cost savings through FinOps governance and forecasting. Recognized as GCP Partner of the Year 2024."
+                    "description": "Lead cloud architecture and AI initiatives for strategic customers across AWS, GCP, and Oracle Cloud. Designed reference architectures, strengthened technical partnerships, and built a subtitling workflow using Gemini models on Gemini Agent Platform (Vertex AI). Drove 30% annual cost savings through FinOps governance and forecasting. Recognized as GCP Partner of the Year 2024."
                   },
                   {
                     "position": "EMEA Cloud Engineer",
@@ -159,7 +160,7 @@ const resumeData = {
         {
             type: "certification",
             title: "Kaggle / Google - 5-day AI Agents Intensive Course",
-            details: "Intensive Course with Google, gaining hands-on expertise in designing, evaluating, and deploying production-ready AI agents using Gemini APIs, Google's Agent Development Kit (ADK), LangGraph, MCP, and Vertex AI.",
+            details: "Intensive Course with Google, gaining hands-on expertise in designing, evaluating, and deploying production-ready AI agents using Gemini APIs, Google's Agent Development Kit (ADK), LangGraph, MCP, and Gemini Agent Platform (Vertex AI).",
             date: "2025-12-18",
             link: "https://www.kaggle.com/certification/badges/julesmermethusson/105"
         },

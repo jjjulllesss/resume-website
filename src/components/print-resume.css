@@ -1,0 +1,146 @@
+.print-resume {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm 16mm;
+  }
+
+  @page {
+    @bottom-left {
+      content: "Jules Mermet-Husson";
+      color: #475569;
+      font: 9pt Arial, sans-serif;
+    }
+
+    @bottom-right {
+      content: counter(page) " / " counter(pages);
+      color: #475569;
+      font: 9pt Arial, sans-serif;
+    }
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background: white;
+  }
+
+  .print-resume {
+    display: block;
+    color: #243248;
+    font: 10.5pt/1.34 Arial, sans-serif;
+  }
+
+  .print-resume-header {
+    border-top: 3pt solid #14665e;
+    padding-top: 10pt;
+    margin-bottom: 13pt;
+  }
+
+  .print-resume h1 {
+    color: #10233d;
+    font: bold 32pt/1.1 Georgia, serif;
+  }
+
+  .print-resume-role {
+    color: #14665e;
+    font-size: 15pt;
+    font-weight: bold;
+    margin: 4pt 0 7pt;
+  }
+
+  .print-resume-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3pt 12pt;
+    font-size: 9.5pt;
+    font-style: normal;
+  }
+
+  .print-resume a {
+    color: #14665e;
+    text-decoration: underline;
+    text-underline-offset: 2pt;
+  }
+
+  .print-resume > section + section {
+    margin-top: 12pt;
+  }
+
+  .print-resume h2 {
+    color: #14665e;
+    font-size: 10pt;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 7pt;
+    padding-bottom: 3pt;
+    border-bottom: 0.6pt solid #9aafa9;
+    break-after: avoid;
+  }
+
+  .print-resume h3, .print-resume h4, .print-resume dt {
+    color: #10233d;
+    font-weight: bold;
+    break-after: avoid;
+  }
+
+  .print-resume-company > h3 {
+    font-size: 12pt;
+    margin-bottom: 3pt;
+  }
+
+  .print-resume article {
+    break-inside: avoid;
+  }
+
+  .print-resume article + article, .print-resume-company + .print-resume-company {
+    margin-top: 7pt;
+  }
+
+  .print-resume-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12pt;
+  }
+
+  .print-resume-row > span:last-child {
+    white-space: nowrap;
+    color: #475569;
+    font-size: 9.5pt;
+  }
+
+  .print-resume-expertise {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6pt 18pt;
+  }
+
+  .print-resume-projects {
+    break-before: page;
+  }
+
+  .print-resume > .print-resume-projects {
+    margin-top: 0;
+  }
+
+  .print-resume-tech {
+    color: #475569;
+    font-size: 9.5pt;
+  }
+
+  .print-resume-school {
+    margin-top: 4pt;
+  }
+
+  .print-resume-certifications {
+    display: grid;
+    gap: 3pt;
+  }
+}
