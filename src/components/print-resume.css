@@ -111,7 +111,7 @@
 
   .print-resume-details {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     gap: 18pt;
     margin-top: 10pt;
     break-inside: avoid;
@@ -127,6 +127,6 @@
 
   .print-resume-certifications {
     display: grid;
-    gap: 3pt;
+    gap: 2pt;
   }
 }

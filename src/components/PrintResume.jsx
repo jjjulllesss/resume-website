@@ -6,6 +6,7 @@ const selectedCredentials = [
   'Google Cloud Certified Professional Cloud Architect',
   'Google Cloud Certified Professional Cloud Network Engineer',
   'Amazon Web Services Advanced Networking Specialty',
+  'AWS Certified Solutions Architect - Associate (SAA)',
   'FinOps Certified Practitioner'
 ]
 

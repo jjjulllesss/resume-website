@@ -29,7 +29,7 @@ const resumeData = {
     // Bio
     bio: "Senior Cloud & AI Architect at Valtech, helping enterprises turn complex business challenges into scalable cloud and AI solutions. I design and deliver Google Cloud architectures, agentic AI systems and modern platforms, combining hands-on engineering with technical advisory and pre-sales experience. My background spans multi-cloud infrastructure, Kubernetes, Terraform and FinOps, with international experience in France and the United States.",
     
-    cvProfile: "Senior Cloud & AI Architect at Valtech. I design and deliver enterprise Google Cloud platforms and agentic AI systems, combining hands-on engineering with pre-sales and technical advisory in France and the United States.",
+    cvProfile: "Based in France, I design and deliver enterprise Google Cloud platforms and agentic AI systems at Valtech. I work in an international environment and previously worked in the United States.",
 
     expertise: [
         { title: "Agentic AI", skills: ["AI agents", "Gemini", "Gemini Agent Platform (Vertex AI)", "MCP", "RAG", "Evaluation"] },
@@ -48,7 +48,7 @@ const resumeData = {
                 {
                     "position": "Senior Cloud & AI Architect",
                     "period": "2026 - Present",
-                    "cvDescription": "Lead Google Cloud architecture and pre-sales for AI, data, and infrastructure migrations. Recent work includes AI for an industrial group’s contact centers and a search engine and mobile shopping agent for a luxury house.",
+                    "cvDescription": "Guide customer discussions on Google Cloud architecture and serve as tech lead on a client engagement. Recent work includes AI for an industrial group’s contact centers and a search engine and mobile shopping agent for a luxury house.",
                     "description": "Provide pre-sales expertise, architectural design, and ongoing support to maximize client value on Google Cloud. Guide internal teams and clients through modern data, Generative AI projects, Greenfield applications, and infrastructure migrations. Recent engagements include deploying AI in the contact centers of a global industrial group and, for a luxury house, their search engine and the launch of a Shopping agent in the mobile app — a first in the luxury industry. Act as a technical liaison and Google Cloud evangelist, leading architectural workshops, developing POCs, and expanding the cloud service portfolio."
                 }
             ]
@@ -72,7 +72,7 @@ const resumeData = {
                   {
                     "position": "Lab Administrator",
                     "period": "2018 - 2021",
-                    "description": "Apprenticeship managing lab infrastructure for international pre- and post-sales teams. Built an AWS transcoding calculator and automation scripts as an end-of-study project."
+                    "description": "Apprenticeship managing lab infrastructure for international pre- and post-sales teams. Built an AWS transcoding calculator and deployment automation scripts as an end-of-study project."
                   }
             ]
         },
