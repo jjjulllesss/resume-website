@@ -7,14 +7,7 @@ export function generateMarkdown(resumeData) {
 
   md += "## Areas of Expertise\n\n";
   for (const area of resumeData.expertise) md += "- **" + area.title + "**: " + area.skills.join(", ") + "\n";
-  md += "\n## Featured Projects\n\n";
-  for (const project of resumeData.projects) {
-    md += "### " + project.title + "\n\n" + project.description + "\n\n";
-    md += "Technologies: " + project.technologies.join(", ") + "\n\n";
-    for (const link of project.links) md += "- [" + link.label + "](" + link.url + ")\n";
-    md += "\n";
-  }
-  md += `## Experience\n\n`;
+  md += `\n## Experience\n\n`;
   resumeData.career.forEach(company => {
     md += `### ${company.company}\n\n`;
     company.positions.forEach(pos => {

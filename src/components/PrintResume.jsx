@@ -12,7 +12,7 @@ const selectedCredentials = [
 const website = 'https://www.jules.sh/'
 
 export default function PrintResume() {
-  const { name, role, location, bio, expertise, career, projects, education, socialLinks, activities } = resumeData
+  const { name, role, location, bio, cvProfile, expertise, career, education, socialLinks, activities } = resumeData
   const email = socialLinks.find(link => link.platform === 'Email')
   const linkedIn = socialLinks.find(link => link.platform === 'LinkedIn')
   const educationByDegree = new Map()
@@ -41,7 +41,7 @@ export default function PrintResume() {
 
       <section>
         <h2>Profile</h2>
-        <p>{bio}</p>
+        <p>{cvProfile ?? bio}</p>
       </section>
 
       <section>
@@ -61,62 +61,47 @@ export default function PrintResume() {
         {career.map(({ company, positions }) => (
           <section className="print-resume-company" key={company}>
             <h3>{company}</h3>
-            {positions.map(({ position, period, description }) => (
+            {positions.map(({ position, period, description, cvDescription }) => (
               <article key={position}>
                 <div className="print-resume-row">
                   <h4>{position}</h4>
                   <span>{period}</span>
                 </div>
-                <p>{description}</p>
+                <p>{cvDescription ?? description}</p>
               </article>
             ))}
           </section>
         ))}
       </section>
 
-      <section className="print-resume-projects">
-        <h2>Featured Projects</h2>
-        {projects.map(({ title, description, technologies, links }) => (
-          <article key={title}>
-            <h3>{title}</h3>
-            <p>{description}</p>
-            <p className="print-resume-tech">{technologies.join(' · ')}</p>
-            <p className="print-resume-links">
-              {links.map(({ label, url }) => <a key={url} href={url}>{label}</a>)}
-            </p>
-          </article>
-        ))}
-      </section>
-
-      <section>
-        <h2>Education</h2>
-        {[...educationByDegree].map(([degree, institutions]) => (
-          <article key={degree}>
-            <h3>{degree}</h3>
-            {institutions.map(({ institution, period, description }) => (
-              <div className="print-resume-school" key={institution}>
-                <div className="print-resume-row">
-                  <h4>{institution}</h4>
+      <div className="print-resume-details">
+        <section>
+          <h2>Education</h2>
+          {[...educationByDegree].map(([degree, institutions]) => (
+            <article key={degree}>
+              <h3>{degree}</h3>
+              {institutions.map(({ institution, period }) => (
+                <div className="print-resume-row print-resume-school" key={institution}>
+                  <span>{institution}</span>
                   <span>{period}</span>
                 </div>
-                <p>{description}</p>
-              </div>
-            ))}
-          </article>
-        ))}
-      </section>
-
-      <section>
-        <h2>Selected Certifications</h2>
-        <ul className="print-resume-certifications">
-          {credentials.map(({ title, date, link }) => (
-            <li className="print-resume-row" key={title}>
-              {link ? <a href={link}>{title}</a> : <span>{title}</span>}
-              <span>{date.slice(0, 4)}</span>
-            </li>
+              ))}
+            </article>
           ))}
-        </ul>
-      </section>
+        </section>
+
+        <section>
+          <h2>Selected Certifications</h2>
+          <ul className="print-resume-certifications">
+            {credentials.map(({ title, date, link }) => (
+              <li className="print-resume-row" key={title}>
+                {link ? <a href={link}>{title}</a> : <span>{title}</span>}
+                <span>{date.slice(0, 4)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
     </main>
   )
 }

@@ -401,29 +401,6 @@ function App() {
           </CardContent>
         </Card>
 
-        {/* Featured Projects */}
-        <Card className="mb-8">
-          <CardHeader><CardTitle>Featured Projects</CardTitle></CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
-            {resumeData.projects.map(project => (
-              <article key={project.title} className="rounded-md border p-4 space-y-3">
-                <h3 className="font-semibold">{project.title}</h3>
-                <p className="text-sm text-muted-foreground">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map(tech => <Badge key={tech} variant="outline">{tech}</Badge>)}
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  {project.links.map(link => (
-                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="text-sm underline inline-flex items-center gap-1">
-                      {link.label}<ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </CardContent>
-        </Card>
-
         {/* Experience & Education Section */}
         <Card className="mb-8">
           <CardHeader>

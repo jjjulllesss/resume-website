@@ -23,7 +23,7 @@ A modern resume website built with React, Vite, and Tailwind CSS.
 
 ## Updating the downloadable CV
 
-The site's print layout uses `data.js` and is shared with the downloadable CV. After editing CV content or print styles, run the dev server and open the home page in Chromium. Print to **Save as PDF** with A4 paper, default margins, 100% scale, and browser headers and footers disabled. Save the two-page result as `public/Jules_Mermet-Husson_CV.pdf`.
+The site's print layout uses `data.js` and is shared with the downloadable CV. After editing CV content or print styles, run the dev server and open the home page in Chromium. Print to **Save as PDF** with A4 paper, default margins, 100% scale, and browser headers and footers disabled. Save the one-page result as `public/Jules_Mermet-Husson_CV.pdf`.
 
 ## License
 

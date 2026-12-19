@@ -29,17 +29,13 @@ const resumeData = {
     // Bio
     bio: "Senior Cloud & AI Architect at Valtech, helping enterprises turn complex business challenges into scalable cloud and AI solutions. I design and deliver Google Cloud architectures, agentic AI systems and modern platforms, combining hands-on engineering with technical advisory and pre-sales experience. My background spans multi-cloud infrastructure, Kubernetes, Terraform and FinOps, with international experience in France and the United States.",
     
+    cvProfile: "Senior Cloud & AI Architect at Valtech. I design and deliver enterprise Google Cloud platforms and agentic AI systems, combining hands-on engineering with pre-sales and technical advisory in France and the United States.",
+
     expertise: [
         { title: "Agentic AI", skills: ["AI agents", "Gemini", "Gemini Agent Platform (Vertex AI)", "MCP", "RAG", "Evaluation"] },
         { title: "Cloud Architecture", skills: ["Google Cloud", "AWS", "Oracle Cloud", "Networking", "Cloud migrations"] },
         { title: "Platform Engineering", skills: ["Kubernetes", "Terraform", "Infrastructure as Code", "Automation"] },
         { title: "Business & Strategy", skills: ["FinOps", "Pre-sales", "Technical advisory", "Workshops"] }
-    ],
-    projects: [
-        { title: "Colorado 14ers MCP App", description: "An MCP server for exploring Colorado mountain peaks, routes and weather through interactive ChatGPT widgets.", technologies: ["MCP", "Python", "React", "TypeScript"], links: [{ label: "GitHub", url: "https://github.com/jjjulllesss/14ers-mcp-openai-apps" }] },
-        { title: "DevFest Concierge", description: "A hands-on workshop for building a multi-agent conference assistant with Google CX Agent Studio, including external tools and evaluation.", technologies: ["Google Cloud", "CX Agent Studio", "Agentic AI"], links: [{ label: "Workshop guide", url: "https://jjjulllesss.github.io/devfest-2026/" }, { label: "GitHub", url: "https://github.com/jjjulllesss/devfest-2026" }] },
-        { title: "AI-powered video subtitling", description: "At Ateme, built a video subtitling workflow using Gemini models on Gemini Agent Platform (Vertex AI).", technologies: ["Gemini", "Gemini Agent Platform (Vertex AI)", "Media"], links: [{ label: "Google Cloud customer story", url: "https://cloud.google.com/customers/ateme" }] },
-        { title: "Wake Up Cloud", description: "A Python tool that scales Kubernetes node groups down during off-hours and restores their previous capacity on Amazon EKS and Google Kubernetes Engine.", technologies: ["Python", "Kubernetes", "AWS", "Google Cloud", "FinOps"], links: [{ label: "GitHub", url: "https://github.com/jjjulllesss/wake-up-cloud" }] }
     ],
 
     // Career History
@@ -52,6 +48,7 @@ const resumeData = {
                 {
                     "position": "Senior Cloud & AI Architect",
                     "period": "2026 - Present",
+                    "cvDescription": "Lead Google Cloud architecture and pre-sales for AI, data, and infrastructure migrations. Recent work includes AI for an industrial group’s contact centers and a search engine and mobile shopping agent for a luxury house.",
                     "description": "Provide pre-sales expertise, architectural design, and ongoing support to maximize client value on Google Cloud. Guide internal teams and clients through modern data, Generative AI projects, Greenfield applications, and infrastructure migrations. Recent engagements include deploying AI in the contact centers of a global industrial group and, for a luxury house, their search engine and the launch of a Shopping agent in the mobile app — a first in the luxury industry. Act as a technical liaison and Google Cloud evangelist, leading architectural workshops, developing POCs, and expanding the cloud service portfolio."
                 }
             ]
@@ -63,11 +60,13 @@ const resumeData = {
                 {
                     "position": "Global Cloud Solutions Architect",
                     "period": "2023 - 2026",
+                    "cvDescription": "Led architecture across AWS, Google Cloud, and Oracle Cloud. Built a video subtitling workflow with Gemini Agent Platform (Vertex AI) and drove 30% annual cost savings through FinOps governance and forecasting.",
                     "description": "Lead cloud architecture and AI initiatives for strategic customers across AWS, GCP, and Oracle Cloud. Designed reference architectures, strengthened technical partnerships, and built a subtitling workflow using Gemini models on Gemini Agent Platform (Vertex AI). Drove 30% annual cost savings through FinOps governance and forecasting. Recognized as GCP Partner of the Year 2024."
                   },
                   {
                     "position": "EMEA Cloud Engineer",
                     "period": "2021 - 2023",
+                    "cvDescription": "Designed and sized solutions, ran demos, and built reference architectures for Ateme’s first public cloud projects in EMEA.",
                     "description": "Supported the EMEA presales organization across the full sales lifecycle/discovery, solution design, sizing, POC demos, and reference architecture creation, enabling the company’s first public cloud projects in the region."
                   },
                   {
