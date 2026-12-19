@@ -4,6 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './com
 import { Badge } from './components/ui/badge.jsx'
 import { Download, Copy, Check, ExternalLink, Moon, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { resumeData } from '../data.js'
+import PrintResume from './components/PrintResume.jsx'
 import { Analytics } from '@vercel/analytics/react'
 
 // Typewriter hook for the role/title cycling effect
@@ -282,8 +283,8 @@ function App() {
   }
   
   return (
-    <div className="min-h-screen bg-background">
-      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12">
+    <div className="min-h-screen bg-background print:min-h-0 print:bg-white">
+      <div className="max-w-4xl mx-auto px-4 py-8 md:py-12 print:hidden">
         {/* Header Section */}
         <Card className="mb-8 border-b relative">
           <CardContent className="pt-6">
@@ -332,6 +333,13 @@ function App() {
                   <MapPin className="h-4 w-4" />
                   {resumeData?.location || ''}
                 </p>
+                <div className="mb-4">
+                  <Button variant="outline" size="sm" asChild>
+                    <a href="/Jules_Mermet-Husson_CV.pdf" download>
+                      <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download CV (PDF)
+                    </a>
+                  </Button>
+                </div>
                 <div className="flex flex-wrap gap-3 items-center">
                   {resumeData.socialLinks && Array.isArray(resumeData.socialLinks) && resumeData.socialLinks.map((link, index) => (
                     <a
@@ -378,6 +386,25 @@ function App() {
           </CardContent>
         </Card>
 
+        {/* Areas of Expertise */}
+        <Card className="mb-8">
+          <CardHeader><CardTitle>Areas of Expertise</CardTitle></CardHeader>
+          <CardContent className="grid gap-4 px-2 sm:px-6 md:grid-cols-2">
+            {resumeData.expertise.map(({ title, skills, websiteSkills }) => (
+              <div key={title} className="rounded-md border px-2 py-4 sm:px-4">
+                <h3 className="font-semibold mb-3">{title}</h3>
+                <div className="flex flex-wrap gap-1">
+                  {(websiteSkills ?? skills).map(skill => (
+                    <Badge key={skill} variant="outline" className="whitespace-nowrap px-1 sm:px-2">
+                      {skill}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
         {/* Experience & Education Section */}
         <Card className="mb-8">
           <CardHeader>
@@ -403,7 +430,7 @@ function App() {
             </div>
           </CardHeader>
           <CardContent>
-            {experienceTab === 'experience' ? (
+            <div className={experienceTab === 'experience' ? '' : 'hidden'}>
               <div className="space-y-8">
                 {resumeData.career && resumeData.career.length > 0 ? (
                   resumeData.career.map((company, companyIndex) => (
@@ -445,7 +472,8 @@ function App() {
                   <p className="text-sm text-muted-foreground">No experience listed.</p>
                 )}
               </div>
-            ) : (
+            </div>
+            <div className={experienceTab === 'education' ? '' : 'hidden'}>
               <div className="space-y-8">
                 {resumeData.education && resumeData.education.length > 0 ? (
                   resumeData.education.map((edu, eduIndex) => (
@@ -488,7 +516,7 @@ function App() {
                   <p className="text-sm text-muted-foreground">No education listed.</p>
                 )}
               </div>
-            )}
+            </div>
           </CardContent>
         </Card>
 
@@ -531,9 +559,8 @@ function App() {
             </div>
 
             {/* Activities List */}
-            {loadingPosts ? (
-              <p className="text-sm text-muted-foreground">Loading activities...</p>
-            ) : filteredActivities.length > 0 ? (
+            {loadingPosts && <p className="text-sm text-muted-foreground mb-3">Loading additional articles...</p>}
+            {filteredActivities.length > 0 ? (
               <>
                 <div className="space-y-6">
                   {paginatedActivities.map((activity, index) => (
@@ -641,6 +668,7 @@ function App() {
           </CardContent>
         </Card>
       </div>
+      <PrintResume />
       <Analytics />
     </div>
   )

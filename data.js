@@ -27,8 +27,33 @@ const resumeData = {
     ],
     
     // Bio
-    bio: "Cloud Solutions Architect combining business skills with solid technical knowledge in multi-cloud infrastructure (AWS, GCP, Oracle Cloud) and scalable AI systems for enterprises. Experienced in international roles in Paris (France) and Denver (USA) contributing to multi-million-dollar projects, FinOps cost savings, and practical work with Kubernetes, Terraform (IaC), Generative AI, MCP servers, AI agents, and RAG optimization.",
+    bio: "Senior Cloud & AI Architect at Valtech, helping enterprises turn complex business challenges into scalable cloud and AI solutions. I design and deliver Google Cloud architectures, agentic AI systems and modern platforms, combining hands-on engineering with technical advisory and pre-sales experience. My background spans multi-cloud infrastructure, Kubernetes, Terraform and FinOps, with international experience in France and the United States.",
     
+    cvProfile: "Based in France, I design and deliver enterprise Google Cloud platforms and agentic AI systems at Valtech. I work in an international environment and previously worked in the United States.",
+
+    expertise: [
+        {
+            title: "Agentic AI",
+            skills: ["AI agents", "Gemini", "Gemini Agent Platform (Vertex AI)", "MCP", "RAG", "Evaluation"],
+            websiteSkills: ["Gemini Agent Platform", "MCP", "RAG"]
+        },
+        {
+            title: "Cloud Architecture",
+            skills: ["Google Cloud", "AWS", "Oracle Cloud", "Networking", "Cloud migrations"],
+            websiteSkills: ["Google Cloud", "AWS", "OCI", "Networking"]
+        },
+        {
+            title: "Platform Engineering",
+            skills: ["Kubernetes", "Terraform", "Infrastructure as Code", "Automation"],
+            websiteSkills: ["Kubernetes", "Terraform", "IaC"]
+        },
+        {
+            title: "Business & Strategy",
+            skills: ["FinOps", "Pre-sales", "Technical advisory", "Workshops"],
+            websiteSkills: ["FinOps", "Pre-sales", "Technical advisory"]
+        }
+    ],
+
     // Career History
     // Each company can have multiple positions
     "career": [
@@ -39,6 +64,7 @@ const resumeData = {
                 {
                     "position": "Senior Cloud & AI Architect",
                     "period": "2026 - Present",
+                    "cvDescription": "Guide customer discussions on Google Cloud architecture and serve as tech lead on a client engagement. Recent work includes AI for an industrial group’s contact centers and a search engine and mobile shopping agent for a luxury house.",
                     "description": "Provide pre-sales expertise, architectural design, and ongoing support to maximize client value on Google Cloud. Guide internal teams and clients through modern data, Generative AI projects, Greenfield applications, and infrastructure migrations. Recent engagements include deploying AI in the contact centers of a global industrial group and, for a luxury house, their search engine and the launch of a Shopping agent in the mobile app — a first in the luxury industry. Act as a technical liaison and Google Cloud evangelist, leading architectural workshops, developing POCs, and expanding the cloud service portfolio."
                 }
             ]
@@ -50,17 +76,19 @@ const resumeData = {
                 {
                     "position": "Global Cloud Solutions Architect",
                     "period": "2023 - 2026",
-                    "description": "Lead cloud architecture and AI initiatives for strategic customers across AWS, GCP, and Oracle Cloud. Designed reference architectures, strengthened technical partnerships, and built a subtitling workflow using Gemini models on Vertex AI. Drove 30% annual cost savings through FinOps governance and forecasting. Recognized as GCP Partner of the Year 2024."
+                    "cvDescription": "Led architecture across AWS, Google Cloud, and Oracle Cloud. Built a video subtitling workflow with Gemini Agent Platform (Vertex AI) and drove 30% annual cost savings through FinOps governance and forecasting.",
+                    "description": "Lead cloud architecture and AI initiatives for strategic customers across AWS, GCP, and Oracle Cloud. Designed reference architectures, strengthened technical partnerships, and built a subtitling workflow using Gemini models on Gemini Agent Platform (Vertex AI). Drove 30% annual cost savings through FinOps governance and forecasting. Recognized as GCP Partner of the Year 2024."
                   },
                   {
                     "position": "EMEA Cloud Engineer",
                     "period": "2021 - 2023",
+                    "cvDescription": "Designed and sized solutions, ran demos, and built reference architectures for Ateme’s first public cloud projects in EMEA.",
                     "description": "Supported the EMEA presales organization across the full sales lifecycle/discovery, solution design, sizing, POC demos, and reference architecture creation, enabling the company’s first public cloud projects in the region."
                   },
                   {
                     "position": "Lab Administrator",
                     "period": "2018 - 2021",
-                    "description": "Apprenticeship managing lab infrastructure for international pre- and post-sales teams. Built an AWS transcoding calculator and automation scripts as an end-of-study project."
+                    "description": "Apprenticeship managing lab infrastructure for international pre- and post-sales teams. Built an AWS transcoding calculator and deployment automation scripts as an end-of-study project."
                   }
             ]
         },
@@ -114,7 +142,7 @@ const resumeData = {
         {
             type: "talks",
             title: "Build the DevFest Concierge: Live, with Google CX Agent Studio",
-            details: "Workshop at DevFest Paris on 27 November 2026, 10:35–12:15, Salle 0.3, in French. In 90 minutes, participants build a multi-agent assistant that answers questions from DevFest attendees on CX Agent Studio: specialized agents connected to tools and external data, instructions generated in seconds, quality evaluation, and live monitoring. They leave with an agent deployed on their GCP project.",
+            details: "Hands-on workshop at DevFest Paris on building, evaluating, and deploying a multi-agent assistant with Google CX Agent Studio to answer questions from conference attendees.",
             date: "2026-11-27",
             link: "https://devfest.gdgparis.fr/",
             resources: [
@@ -147,7 +175,7 @@ const resumeData = {
         {
             type: "certification",
             title: "Kaggle / Google - 5-day AI Agents Intensive Course",
-            details: "Intensive Course with Google, gaining hands-on expertise in designing, evaluating, and deploying production-ready AI agents using Gemini APIs, Google's Agent Development Kit (ADK), LangGraph, MCP, and Vertex AI.",
+            details: "Intensive Course with Google, gaining hands-on expertise in designing, evaluating, and deploying production-ready AI agents using Gemini APIs, Google's Agent Development Kit (ADK), LangGraph, MCP, and Gemini Agent Platform (Vertex AI).",
             date: "2025-12-18",
             link: "https://www.kaggle.com/certification/badges/julesmermethusson/105"
         },

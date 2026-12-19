@@ -5,7 +5,9 @@ export function generateMarkdown(resumeData) {
 
   md += `## About\n\n${resumeData.bio}\n\n`;
 
-  md += `## Experience\n\n`;
+  md += "## Areas of Expertise\n\n";
+  for (const area of resumeData.expertise) md += "- **" + area.title + "**: " + area.skills.join(", ") + "\n";
+  md += `\n## Experience\n\n`;
   resumeData.career.forEach(company => {
     md += `### ${company.company}\n\n`;
     company.positions.forEach(pos => {
