@@ -1,9 +1,18 @@
+const skiInstructorDiploma = {
+    type: "certification",
+    credentialGroup: "outdoors",
+    title: "French Ski and Snowboard Instructor Diploma (Diplôme d'État)",
+    details: "This state-regulated diploma is the highest level of certification for ski and snowboard instruction in France. It validates advanced technical skills and pedagogical expertise required to teach all levels in demanding mountain environments.",
+    date: "2026-04-14",
+    link: null
+}
+
 // Resume Data - Update this file to maintain your resume
 const resumeData = {
     // Personal Information
     name: "Jules MERMET-HUSSON",
     role: "Senior Cloud & AI Architect",
-    alternateRoles: ["Ski & Snowboard Instructor", "AI Systems Builder", "GCP Specialist"],
+    alternateRoles: ["AI Systems Builder", "GCP Specialist"],
     location: "Paris (France)",
     profileImage: "/Jules_Mermet-Husson.jpg", // Place your profile image in the public/ directory
     
@@ -98,6 +107,7 @@ const resumeData = {
             "positions": [
                 {
                     "position": "Alpine Ski & Snowboard Instructor",
+                    "qualification": skiInstructorDiploma,
                     "period": "2017 - Present",
                     "description": "Instruct skiing and snowboarding to students of all levels in Les Rousses, France (Jura)."
                 }
@@ -127,22 +137,6 @@ const resumeData = {
         }        
     ],
     
-    speakerKit: {
-        shortBio: "Jules Mermet-Husson is a Senior Cloud & AI Architect at Valtech. He designs Google Cloud platforms and agentic AI systems and leads hands-on workshops on building and evaluating AI agents.",
-        longBio: "Jules Mermet-Husson is a Senior Cloud & AI Architect at Valtech, where he combines hands-on engineering with technical advisory and pre-sales. He designs cloud platforms and agentic AI systems and serves as a tech lead on a client engagement. At Ateme, he worked on cloud architecture and FinOps for media workloads and built a video subtitling workflow with Gemini. At DevFest Paris, he led a workshop on building, evaluating, and deploying a multi-agent conference assistant.",
-        topics: [
-            "Building and evaluating AI agents",
-            "Google Cloud architecture and FinOps",
-            "Cloud and AI for media workflows"
-        ]
-    },
-
-    beyondTechnology: {
-        title: "Ski, snowboarding & the mountains",
-        description: "I teach skiing and snowboarding with ESF in Les Rousses, in the French Jura. I work with all levels, adapting each lesson to the person and the conditions. My interest in the mountains also led me to build a tool for exploring Colorado’s fourteeners.",
-        link: { label: "Explore the Colorado 14ers project", url: "https://github.com/jjjulllesss/14ers-mcp-openai-apps" }
-    },
-
     // Medium Posts
     mediumUsername: "j.mermethusson", 
     
@@ -157,7 +151,6 @@ const resumeData = {
     activities: [
         {
             type: "talks",
-            speakerKit: true,
             title: "Build the DevFest Concierge: Live, with Google CX Agent Studio",
             details: "Hands-on workshop at DevFest Paris on building, evaluating, and deploying a multi-agent assistant with Google CX Agent Studio to answer questions from conference attendees.",
             date: "2026-11-27",
@@ -168,14 +161,7 @@ const resumeData = {
                 { label: "Workshop repository", url: "https://github.com/jjjulllesss/devfest-2026" }
             ]
         },
-        {
-            type: "certification",
-            credentialGroup: "outdoors",
-            title: "French Ski and Snowboard Instructor Diploma (Diplôme d'État)",
-            details: "This state-regulated diploma is the highest level of certification for ski and snowboard instruction in France. It validates advanced technical skills and pedagogical expertise required to teach all levels in demanding mountain environments.",
-            date: "2026-04-14",
-            link: null
-        },
+        skiInstructorDiploma,
         {
             type: "certification",
             credentialGroup: "training",
@@ -274,7 +260,6 @@ const resumeData = {
         },
         {
             type: "blog-post",
-            speakerKit: true,
             title: "Ateme: Revolutionizing video subtitling industry with Google Cloud AI",
             details: "Ateme is revolutionizing the video subtitling industry with Google Cloud AI. This article explores how Ateme is using Google Cloud AI to improve the accuracy and efficiency of video subtitling.",
             date: "2025-09-01",
@@ -296,7 +281,6 @@ const resumeData = {
         },
         {
             type: "talks",
-            speakerKit: true,
             title: "Ateme enregistre la télé dans le cloud",
             details: "Podcast on Ateme's Cloud DVR solution using AWS S3 for TV program recording from operator feeds, Kubernetes orchestration, and infrastructure-as-code for scalable video storage and processing.",
             date: "2023-03-31",
@@ -311,7 +295,6 @@ const resumeData = {
         },
         {
             type: "blog-post",
-            speakerKit: true,
             title: "7 Insights from FinOps Meetup Paris",
             details: "A summary of the key takeaways from the FinOps meetup in Paris where Jules and Chrys presented how they implemented FinOps at Ateme.",
             date: "2023-06-12",

@@ -5,7 +5,7 @@ import { Badge } from './components/ui/badge.jsx'
 import { Download, ExternalLink, Moon, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { resumeData } from '../data.js'
 import CopyTextButton from './components/CopyTextButton.jsx'
-import { BeyondTechnology, Certifications, SpeakerKit } from './components/PortfolioSections.jsx'
+import Certifications from './components/Certifications.jsx'
 import PrintResume from './components/PrintResume.jsx'
 import { Analytics } from '@vercel/analytics/react'
 
@@ -113,16 +113,6 @@ function App() {
       month: 'short', 
       year: 'numeric' 
     })
-  }, [])
-
-  const handleDownloadImage = useCallback(() => {
-    if (!resumeData?.profileImage || !resumeData?.name) return
-    const link = document.createElement('a')
-    link.href = resumeData.profileImage
-    link.download = `${resumeData.name.replace(/\s+/g, '_')}_profile.jpg`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
   }, [])
 
   const fetchMediumPosts = useCallback(async () => {
@@ -291,7 +281,7 @@ function App() {
             </Button>
             
             <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
-              <div className="relative w-32 h-32 flex-shrink-0">
+              <div className="w-32 h-32 flex-shrink-0">
                 <img 
                   src={resumeData?.profileImage || ''} 
                   alt={`${resumeData?.name || 'Profile'}'s Profile Picture`}
@@ -299,16 +289,6 @@ function App() {
                   loading="lazy"
                   decoding="async"
                 />
-                <Button
-                  size="icon"
-                  variant="outline"
-                  className="absolute -bottom-2 -right-2 h-8 w-8"
-                  onClick={handleDownloadImage}
-                  title="Download Picture"
-                  aria-label="Download profile picture"
-                >
-                  <Download className="h-4 w-4" />
-                </Button>
               </div>
               <div className="flex-1 min-w-0">
                 <h1 className="text-3xl md:text-4xl font-semibold mb-2 tracking-tight">
@@ -326,7 +306,9 @@ function App() {
                     </a>
                   </Button>
                   <Button variant="outline" size="sm" asChild>
-                    <a href="#speaker-kit">Speaker Kit</a>
+                    <a href={resumeData.profileImage} download={`${resumeData.name.replace(/\s+/g, '_')}_profile.jpg`}>
+                      <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download photo
+                    </a>
                   </Button>
                 </div>
                 <div className="flex flex-wrap gap-3 items-center">
@@ -434,6 +416,11 @@ function App() {
                                   <span className="text-sm text-muted-foreground whitespace-nowrap">{position.period}</span>
                                 </div>
                                 <p className="text-sm leading-relaxed text-muted-foreground">{position.description}</p>
+                                {position.qualification && (
+                                  <p className="mt-2 text-sm text-muted-foreground">
+                                    {position.qualification.title} ({position.qualification.date.slice(0, 4)})
+                                  </p>
+                                )}
                               </div>
                             ))}
                           </div>
@@ -494,8 +481,6 @@ function App() {
         </Card>
 
         <Certifications />
-        <SpeakerKit onDownloadHeadshot={handleDownloadImage} />
-        <BeyondTechnology />
 
         {/* My Activity Section */}
         <Card>
