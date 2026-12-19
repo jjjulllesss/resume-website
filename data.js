@@ -127,6 +127,22 @@ const resumeData = {
         }        
     ],
     
+    speakerKit: {
+        shortBio: "Jules Mermet-Husson is a Senior Cloud & AI Architect at Valtech. He designs Google Cloud platforms and agentic AI systems and leads hands-on workshops on building and evaluating AI agents.",
+        longBio: "Jules Mermet-Husson is a Senior Cloud & AI Architect at Valtech, where he combines hands-on engineering with technical advisory and pre-sales. He designs cloud platforms and agentic AI systems and serves as a tech lead on a client engagement. At Ateme, he worked on cloud architecture and FinOps for media workloads and built a video subtitling workflow with Gemini. At DevFest Paris, he led a workshop on building, evaluating, and deploying a multi-agent conference assistant.",
+        topics: [
+            "Building and evaluating AI agents",
+            "Google Cloud architecture and FinOps",
+            "Cloud and AI for media workflows"
+        ]
+    },
+
+    beyondTechnology: {
+        title: "Ski, snowboarding & the mountains",
+        description: "I teach skiing and snowboarding with ESF in Les Rousses, in the French Jura. I work with all levels, adapting each lesson to the person and the conditions. My interest in the mountains also led me to build a tool for exploring Colorado’s fourteeners.",
+        link: { label: "Explore the Colorado 14ers project", url: "https://github.com/jjjulllesss/14ers-mcp-openai-apps" }
+    },
+
     // Medium Posts
     mediumUsername: "j.mermethusson", 
     
@@ -141,6 +157,7 @@ const resumeData = {
     activities: [
         {
             type: "talks",
+            speakerKit: true,
             title: "Build the DevFest Concierge: Live, with Google CX Agent Studio",
             details: "Hands-on workshop at DevFest Paris on building, evaluating, and deploying a multi-agent assistant with Google CX Agent Studio to answer questions from conference attendees.",
             date: "2026-11-27",
@@ -153,6 +170,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "outdoors",
             title: "French Ski and Snowboard Instructor Diploma (Diplôme d'État)",
             details: "This state-regulated diploma is the highest level of certification for ski and snowboard instruction in France. It validates advanced technical skills and pedagogical expertise required to teach all levels in demanding mountain environments.",
             date: "2026-04-14",
@@ -160,6 +178,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "DeepLearning.ai - Retrieval Augmented Generation (RAG)",
             details: "Production-ready RAG systems that enhance LLM accuracy through vector database retrieval, advanced chunking, and robust evaluation frameworks",
             date: "2026-01-15",
@@ -167,6 +186,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Hugging Face - Model Context Protocol Course",
             details: "MCP concepts, SDK usage in Python, end-to-end applications, and deployment with partners like Anthropic for context-aware AI integrating external tools and data.",
             date: "2025-12-22",
@@ -174,6 +194,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Kaggle / Google - 5-day AI Agents Intensive Course",
             details: "Intensive Course with Google, gaining hands-on expertise in designing, evaluating, and deploying production-ready AI agents using Gemini APIs, Google's Agent Development Kit (ADK), LangGraph, MCP, and Gemini Agent Platform (Vertex AI).",
             date: "2025-12-18",
@@ -181,6 +202,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Google - Networking Pre-sales Technical Expert",
             details: "Partner learning path on networking solutions, business value discovery, requires one active Google Cloud Professional certification.",
             date: "2025-11-18",
@@ -188,6 +210,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Google Cloud Certified Professional Cloud Architect",
             details: "Validates skills in designing scalable, secure GCP solutions, managing infrastructure, and ensuring reliability across hybrid/multi-cloud setups.",
             date: "2025-10-27",
@@ -195,6 +218,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Hugging Face - Agents Course",
             details: "Covers building AI agents using LLMs, hands-on libraries, real-world use cases, and GAIA benchmark challenges in pre-configured environments.",
             date: "2025-05-04",
@@ -202,6 +226,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Google Cloud Certified Professional Cloud Network Engineer",
             details: "Demonstrates expertise in implementing VPCs, hybrid connectivity, network services, and security for enterprise GCP networks.",
             date: "2023-11-20",
@@ -209,6 +234,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Amazon Web Services Advanced Networking Specialty",
             details: "Certifies deep knowledge of AWS networking like Direct Connect, Transit Gateway, hybrid designs, and high-performance routing.",
             date: "2022-07-08",
@@ -216,6 +242,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "FinOps Certified Practitioner",
             details: "Equips practitioners with frameworks for cloud financial management, cost allocation, forecasting, and collaborative optimization across teams.",
             date: "2023-06-28",
@@ -223,6 +250,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Google Cloud Certified Professional Cloud Architect",
             details: "Validates skills in designing scalable, secure GCP solutions, managing infrastructure, and ensuring reliability across hybrid/multi-cloud setups.",
             date: "2022-11-25",
@@ -230,6 +258,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "AWS Certified Solutions Architect - Associate (SAA)",
             details: "Proves ability to design distributed systems, resilient architectures, and cost-optimized AWS deployments.",
             date: "2020-12-08",
@@ -237,6 +266,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "HashiCorp Certified: Terraform Associate (002)",
             details: "Validates foundational skills in Infrastructure as Code (IaC) using Terraform, including resource lifecycle management, configuration syntax, modules, state handling, provider setup, and HCP Terraform collaboration workflows for cloud engineers.",
             date: "2021-05-02",
@@ -244,6 +274,7 @@ const resumeData = {
         },
         {
             type: "blog-post",
+            speakerKit: true,
             title: "Ateme: Revolutionizing video subtitling industry with Google Cloud AI",
             details: "Ateme is revolutionizing the video subtitling industry with Google Cloud AI. This article explores how Ateme is using Google Cloud AI to improve the accuracy and efficiency of video subtitling.",
             date: "2025-09-01",
@@ -265,6 +296,7 @@ const resumeData = {
         },
         {
             type: "talks",
+            speakerKit: true,
             title: "Ateme enregistre la télé dans le cloud",
             details: "Podcast on Ateme's Cloud DVR solution using AWS S3 for TV program recording from operator feeds, Kubernetes orchestration, and infrastructure-as-code for scalable video storage and processing.",
             date: "2023-03-31",
@@ -279,6 +311,7 @@ const resumeData = {
         },
         {
             type: "blog-post",
+            speakerKit: true,
             title: "7 Insights from FinOps Meetup Paris",
             details: "A summary of the key takeaways from the FinOps meetup in Paris where Jules and Chrys presented how they implemented FinOps at Ateme.",
             date: "2023-06-12",
