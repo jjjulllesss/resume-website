@@ -30,9 +30,20 @@ test('the first HTML response contains the resume and metadata before hydration'
   }
   assert.ok(html.includes(snapshot.posts[0].title))
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])
+  assert.equal(schema['@type'], 'ProfilePage')
+  assert.equal(schema.mainEntity['@type'], 'Person')
   assert.equal(schema.mainEntity.description, resumeData.bio)
   assert.equal(schema.mainEntity.jobTitle, resumeData.role)
+  assert.deepEqual(schema.mainEntity.worksFor, { '@type': 'Organization', ...resumeData.employer })
   assert.match(html, /href="\/resume.json"/)
+})
+
+test('the sitemap includes the profile and excludes the error page', async () => {
+  const response = await fetch(url + '/sitemap.xml')
+  assert.equal(response.status, 200)
+  const sitemap = await response.text()
+  assert.match(sitemap, /<loc>https:\/\/www\.jules\.sh\/<\/loc>/)
+  assert.doesNotMatch(sitemap, /<loc>[^<]*\/404(?:\.html)?<\/loc>/)
 })
 
 test('direct, legacy and negotiated resume URLs serve matching files with correct MIME', async () => {
