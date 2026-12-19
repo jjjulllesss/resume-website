@@ -2,44 +2,90 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
-  "routes": [
-    {
-      "src": "/$",
-      "headers": {
-        "Link": "<https://www.jules.sh/sitemap.xml>; rel=\"sitemap\", <https://www.jules.sh/>; rel=\"canonical\", <mailto:j.mermethusson@gmail.com>; rel=\"author\", <https://www.jules.sh/index.html.md>; rel=\"describedby\"; type=\"text/markdown\", <https://www.jules.sh/llms.txt>; rel=\"help\"; type=\"text/markdown\"",
-        "Vary": "Accept"
-      },
-      "continue": true
-    },
-    {
-      "src": "/llms\\.txt",
-      "dest": "/api/llms-txt"
-    },
-    {
-      "src": "/index\\.html\\.md",
-      "dest": "/api/index"
-    },
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": [
+      "/",
+      "/index.html"
+    ]
+  },
+  "headers": [
     {
       "source": "/",
-      "has": [
+      "headers": [
         {
-          "type": "header",
-          "key": "accept",
-          "value": { "pre": "text/markdown" }
+          "key": "Link",
+          "value": "<https://www.jules.sh/sitemap.xml>; rel=\"sitemap\", <https://www.jules.sh/>; rel=\"canonical\", <mailto:j.mermethusson@gmail.com>; rel=\"author\", </index.html.md>; rel=\"describedby\"; type=\"text/markdown\", </resume.json>; rel=\"alternate\"; type=\"application/json\", </llms.txt>; rel=\"help\"; type=\"text/markdown\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
         }
-      ],
-      "destination": "/api/index"
+      ]
     },
     {
       "source": "/index.html",
-      "has": [
+      "headers": [
         {
-          "type": "header",
-          "key": "Accept",
-          "value": ".*text/markdown.*"
+          "key": "Vary",
+          "value": "Accept"
         }
-      ],
-      "destination": "/api/index"
+      ]
+    },
+    {
+      "source": "/index.html.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/api/index",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/api/llms-txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/resume.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/index",
+      "destination": "/index.html.md"
+    },
+    {
+      "source": "/api/llms-txt",
+      "destination": "/llms.txt"
     }
   ]
 }

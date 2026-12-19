@@ -1,5 +1,4 @@
 import React from 'react'
-import { resumeData } from '../../data.js'
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card.jsx'
 
 const credentialGroups = [
@@ -8,9 +7,9 @@ const credentialGroups = [
   ['other', 'Other credentials']
 ]
 
-export default function Certifications() {
+export default function Certifications({ activities }) {
   const credentials = new Map()
-  const records = resumeData.activities.filter(({ type, credentialGroup }) =>
+  const records = activities.filter(({ type, credentialGroup }) =>
     type === 'certification' && credentialGroup !== 'outdoors'
   )
 
