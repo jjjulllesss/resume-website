@@ -2,8 +2,10 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react'
 import { Button } from './components/ui/button.jsx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './components/ui/card.jsx'
 import { Badge } from './components/ui/badge.jsx'
-import { Download, Copy, Check, ExternalLink, Moon, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
+import { Download, ExternalLink, Moon, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
 import { resumeData } from '../data.js'
+import CopyTextButton from './components/CopyTextButton.jsx'
+import Certifications from './components/Certifications.jsx'
 import PrintResume from './components/PrintResume.jsx'
 import { Analytics } from '@vercel/analytics/react'
 
@@ -61,10 +63,9 @@ const TypewriterRole = ({ strings }) => {
 };
 
 function App() {
-  const [copied, setCopied] = useState(false)
   const [mediumPosts, setMediumPosts] = useState([])
   const [loadingPosts, setLoadingPosts] = useState(true)
-  const [activityFilter, setActivityFilter] = useState('all') // 'all', 'certification', 'blog-post', 'talks'
+  const [activityFilter, setActivityFilter] = useState('all') // 'all', 'blog-post', 'talks'
   const [activityPage, setActivityPage] = useState(0) // For pagination/slider
   const activitiesPerPage = 5
   const [experienceTab, setExperienceTab] = useState('experience') // 'experience' or 'education'
@@ -114,31 +115,6 @@ function App() {
     })
   }, [])
 
-  const handleCopyBio = useCallback(async () => {
-    try {
-      if (resumeData?.bio) {
-        await navigator.clipboard.writeText(resumeData.bio)
-        setCopied(true)
-        setTimeout(() => setCopied(false), 2000)
-      }
-    } catch (err) {
-      // Silently fail - clipboard API may not be available
-      if (process.env.NODE_ENV === 'development') {
-        console.error('Failed to copy text:', err)
-      }
-    }
-  }, [])
-
-  const handleDownloadImage = useCallback(() => {
-    if (!resumeData?.profileImage || !resumeData?.name) return
-    const link = document.createElement('a')
-    link.href = resumeData.profileImage
-    link.download = `${resumeData.name.replace(/\s+/g, '_')}_profile.jpg`
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }, [])
-
   const fetchMediumPosts = useCallback(async () => {
     const username = resumeData?.mediumUsername
     
@@ -185,7 +161,7 @@ function App() {
       // Add achievements/activities from data.js
       if (resumeData && resumeData.activities && Array.isArray(resumeData.activities)) {
         resumeData.activities.forEach(activity => {
-          if (!activity || !activity.type || !activity.title) return
+          if (!activity || !activity.type || !activity.title || activity.type === 'certification') return
           
           // Normalize activity type (fix any inconsistencies)
           let normalizedType = String(activity.type).toLowerCase().trim()
@@ -305,7 +281,7 @@ function App() {
             </Button>
             
             <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-start">
-              <div className="relative w-32 h-32 flex-shrink-0">
+              <div className="w-32 h-32 flex-shrink-0">
                 <img 
                   src={resumeData?.profileImage || ''} 
                   alt={`${resumeData?.name || 'Profile'}'s Profile Picture`}
@@ -313,16 +289,6 @@ function App() {
                   loading="lazy"
                   decoding="async"
                 />
-                <Button
-                  size="icon"
-                  variant="outline"
-                  className="absolute -bottom-2 -right-2 h-8 w-8"
-                  onClick={handleDownloadImage}
-                  title="Download Picture"
-                  aria-label="Download profile picture"
-                >
-                  <Download className="h-4 w-4" />
-                </Button>
               </div>
               <div className="flex-1 min-w-0">
                 <h1 className="text-3xl md:text-4xl font-semibold mb-2 tracking-tight">
@@ -333,10 +299,15 @@ function App() {
                   <MapPin className="h-4 w-4" />
                   {resumeData?.location || ''}
                 </p>
-                <div className="mb-4">
+                <div className="mb-4 flex flex-wrap gap-2">
                   <Button variant="outline" size="sm" asChild>
                     <a href="/Jules_Mermet-Husson_CV.pdf" download>
                       <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download CV (PDF)
+                    </a>
+                  </Button>
+                  <Button variant="outline" size="sm" asChild>
+                    <a href={resumeData.profileImage} download={`${resumeData.name.replace(/\s+/g, '_')}_profile.jpg`}>
+                      <Download className="mr-2 h-4 w-4" aria-hidden="true" /> Download photo
                     </a>
                   </Button>
                 </div>
@@ -366,23 +337,7 @@ function App() {
           </CardHeader>
           <CardContent>
             <p className="text-sm leading-relaxed mb-4">{resumeData.bio || ''}</p>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleCopyBio}
-            >
-              {copied ? (
-                <>
-                  <Check className="mr-2 h-4 w-4" />
-                  Copied!
-                </>
-              ) : (
-                <>
-                  <Copy className="mr-2 h-4 w-4" />
-                  Copy
-                </>
-              )}
-            </Button>
+            <CopyTextButton text={resumeData.bio} label="Copy bio" />
           </CardContent>
         </Card>
 
@@ -461,6 +416,11 @@ function App() {
                                   <span className="text-sm text-muted-foreground whitespace-nowrap">{position.period}</span>
                                 </div>
                                 <p className="text-sm leading-relaxed text-muted-foreground">{position.description}</p>
+                                {position.qualification && (
+                                  <p className="mt-2 text-sm text-muted-foreground">
+                                    {position.qualification.title} ({position.qualification.date.slice(0, 4)})
+                                  </p>
+                                )}
                               </div>
                             ))}
                           </div>
@@ -520,6 +480,8 @@ function App() {
           </CardContent>
         </Card>
 
+        <Certifications />
+
         {/* My Activity Section */}
         <Card>
           <CardHeader>
@@ -534,13 +496,6 @@ function App() {
                 onClick={() => setActivityFilter('all')}
               >
                 All
-              </Button>
-              <Button
-                variant={activityFilter === 'certification' ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => setActivityFilter('certification')}
-              >
-                Certifications
               </Button>
               <Button
                 variant={activityFilter === 'blog-post' ? 'default' : 'outline'}

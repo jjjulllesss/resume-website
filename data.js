@@ -1,9 +1,18 @@
+const skiInstructorDiploma = {
+    type: "certification",
+    credentialGroup: "outdoors",
+    title: "French Ski and Snowboard Instructor Diploma (Diplôme d'État)",
+    details: "This state-regulated diploma is the highest level of certification for ski and snowboard instruction in France. It validates advanced technical skills and pedagogical expertise required to teach all levels in demanding mountain environments.",
+    date: "2026-04-14",
+    link: null
+}
+
 // Resume Data - Update this file to maintain your resume
 const resumeData = {
     // Personal Information
     name: "Jules MERMET-HUSSON",
     role: "Senior Cloud & AI Architect",
-    alternateRoles: ["Ski & Snowboard Instructor", "AI Systems Builder", "GCP Specialist"],
+    alternateRoles: ["AI Systems Builder", "GCP Specialist"],
     location: "Paris (France)",
     profileImage: "/Jules_Mermet-Husson.jpg", // Place your profile image in the public/ directory
     
@@ -98,6 +107,7 @@ const resumeData = {
             "positions": [
                 {
                     "position": "Alpine Ski & Snowboard Instructor",
+                    "qualification": skiInstructorDiploma,
                     "period": "2017 - Present",
                     "description": "Instruct skiing and snowboarding to students of all levels in Les Rousses, France (Jura)."
                 }
@@ -151,15 +161,10 @@ const resumeData = {
                 { label: "Workshop repository", url: "https://github.com/jjjulllesss/devfest-2026" }
             ]
         },
+        skiInstructorDiploma,
         {
             type: "certification",
-            title: "French Ski and Snowboard Instructor Diploma (Diplôme d'État)",
-            details: "This state-regulated diploma is the highest level of certification for ski and snowboard instruction in France. It validates advanced technical skills and pedagogical expertise required to teach all levels in demanding mountain environments.",
-            date: "2026-04-14",
-            link: null
-        },
-        {
-            type: "certification",
+            credentialGroup: "training",
             title: "DeepLearning.ai - Retrieval Augmented Generation (RAG)",
             details: "Production-ready RAG systems that enhance LLM accuracy through vector database retrieval, advanced chunking, and robust evaluation frameworks",
             date: "2026-01-15",
@@ -167,6 +172,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Hugging Face - Model Context Protocol Course",
             details: "MCP concepts, SDK usage in Python, end-to-end applications, and deployment with partners like Anthropic for context-aware AI integrating external tools and data.",
             date: "2025-12-22",
@@ -174,6 +180,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Kaggle / Google - 5-day AI Agents Intensive Course",
             details: "Intensive Course with Google, gaining hands-on expertise in designing, evaluating, and deploying production-ready AI agents using Gemini APIs, Google's Agent Development Kit (ADK), LangGraph, MCP, and Gemini Agent Platform (Vertex AI).",
             date: "2025-12-18",
@@ -181,6 +188,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Google - Networking Pre-sales Technical Expert",
             details: "Partner learning path on networking solutions, business value discovery, requires one active Google Cloud Professional certification.",
             date: "2025-11-18",
@@ -188,6 +196,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Google Cloud Certified Professional Cloud Architect",
             details: "Validates skills in designing scalable, secure GCP solutions, managing infrastructure, and ensuring reliability across hybrid/multi-cloud setups.",
             date: "2025-10-27",
@@ -195,6 +204,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "training",
             title: "Hugging Face - Agents Course",
             details: "Covers building AI agents using LLMs, hands-on libraries, real-world use cases, and GAIA benchmark challenges in pre-configured environments.",
             date: "2025-05-04",
@@ -202,6 +212,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Google Cloud Certified Professional Cloud Network Engineer",
             details: "Demonstrates expertise in implementing VPCs, hybrid connectivity, network services, and security for enterprise GCP networks.",
             date: "2023-11-20",
@@ -209,6 +220,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Amazon Web Services Advanced Networking Specialty",
             details: "Certifies deep knowledge of AWS networking like Direct Connect, Transit Gateway, hybrid designs, and high-performance routing.",
             date: "2022-07-08",
@@ -216,6 +228,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "FinOps Certified Practitioner",
             details: "Equips practitioners with frameworks for cloud financial management, cost allocation, forecasting, and collaborative optimization across teams.",
             date: "2023-06-28",
@@ -223,6 +236,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "Google Cloud Certified Professional Cloud Architect",
             details: "Validates skills in designing scalable, secure GCP solutions, managing infrastructure, and ensuring reliability across hybrid/multi-cloud setups.",
             date: "2022-11-25",
@@ -230,6 +244,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "AWS Certified Solutions Architect - Associate (SAA)",
             details: "Proves ability to design distributed systems, resilient architectures, and cost-optimized AWS deployments.",
             date: "2020-12-08",
@@ -237,6 +252,7 @@ const resumeData = {
         },
         {
             type: "certification",
+            credentialGroup: "professional",
             title: "HashiCorp Certified: Terraform Associate (002)",
             details: "Validates foundational skills in Infrastructure as Code (IaC) using Terraform, including resource lifecycle management, configuration syntax, modules, state handling, provider setup, and HCP Terraform collaboration workflows for cloud engineers.",
             date: "2021-05-02",
