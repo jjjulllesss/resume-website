@@ -389,12 +389,16 @@ function App() {
         {/* Areas of Expertise */}
         <Card className="mb-8">
           <CardHeader><CardTitle>Areas of Expertise</CardTitle></CardHeader>
-          <CardContent className="grid gap-4 sm:grid-cols-2">
-            {resumeData.expertise.map(({ title, skills }) => (
-              <div key={title} className="rounded-md border p-4">
+          <CardContent className="grid gap-4 px-2 sm:px-6 md:grid-cols-2">
+            {resumeData.expertise.map(({ title, skills, websiteSkills }) => (
+              <div key={title} className="rounded-md border px-2 py-4 sm:px-4">
                 <h3 className="font-semibold mb-3">{title}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {skills.map(skill => <Badge key={skill} variant="outline">{skill}</Badge>)}
+                <div className="flex flex-wrap gap-1">
+                  {(websiteSkills ?? skills).map(skill => (
+                    <Badge key={skill} variant="outline" className="whitespace-nowrap px-1 sm:px-2">
+                      {skill}
+                    </Badge>
+                  ))}
                 </div>
               </div>
             ))}

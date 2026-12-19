@@ -32,10 +32,26 @@ const resumeData = {
     cvProfile: "Based in France, I design and deliver enterprise Google Cloud platforms and agentic AI systems at Valtech. I work in an international environment and previously worked in the United States.",
 
     expertise: [
-        { title: "Agentic AI", skills: ["AI agents", "Gemini", "Gemini Agent Platform (Vertex AI)", "MCP", "RAG", "Evaluation"] },
-        { title: "Cloud Architecture", skills: ["Google Cloud", "AWS", "Oracle Cloud", "Networking", "Cloud migrations"] },
-        { title: "Platform Engineering", skills: ["Kubernetes", "Terraform", "Infrastructure as Code", "Automation"] },
-        { title: "Business & Strategy", skills: ["FinOps", "Pre-sales", "Technical advisory", "Workshops"] }
+        {
+            title: "Agentic AI",
+            skills: ["AI agents", "Gemini", "Gemini Agent Platform (Vertex AI)", "MCP", "RAG", "Evaluation"],
+            websiteSkills: ["Gemini Agent Platform", "MCP", "RAG"]
+        },
+        {
+            title: "Cloud Architecture",
+            skills: ["Google Cloud", "AWS", "Oracle Cloud", "Networking", "Cloud migrations"],
+            websiteSkills: ["Google Cloud", "AWS", "OCI", "Networking"]
+        },
+        {
+            title: "Platform Engineering",
+            skills: ["Kubernetes", "Terraform", "Infrastructure as Code", "Automation"],
+            websiteSkills: ["Kubernetes", "Terraform", "IaC"]
+        },
+        {
+            title: "Business & Strategy",
+            skills: ["FinOps", "Pre-sales", "Technical advisory", "Workshops"],
+            websiteSkills: ["FinOps", "Pre-sales", "Technical advisory"]
+        }
     ],
 
     // Career History
@@ -126,7 +142,7 @@ const resumeData = {
         {
             type: "talks",
             title: "Build the DevFest Concierge: Live, with Google CX Agent Studio",
-            details: "Workshop at DevFest Paris on 27 November 2026, 10:35–12:15, Salle 0.3, in French. In 90 minutes, participants build a multi-agent assistant that answers questions from DevFest attendees on CX Agent Studio: specialized agents connected to tools and external data, instructions generated in seconds, quality evaluation, and live monitoring. They leave with an agent deployed on their GCP project.",
+            details: "Hands-on workshop at DevFest Paris on building, evaluating, and deploying a multi-agent assistant with Google CX Agent Studio to answer questions from conference attendees.",
             date: "2026-11-27",
             link: "https://devfest.gdgparis.fr/",
             resources: [
