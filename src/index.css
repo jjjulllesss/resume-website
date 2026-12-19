@@ -77,3 +77,14 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+
+@media print {
+  :root, .dark { color-scheme: light; }
+  body { background: white !important; color: black !important; }
+  #root { background: white !important; color: black !important; }
+  #root * { color: black !important; background-color: transparent !important; box-shadow: none !important; }
+  button { display: none !important; }
+  article { break-inside: avoid; }
+  @page { margin: 12mm; }
+}

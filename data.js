@@ -27,8 +27,20 @@ const resumeData = {
     ],
     
     // Bio
-    bio: "Cloud Solutions Architect combining business skills with solid technical knowledge in multi-cloud infrastructure (AWS, GCP, Oracle Cloud) and scalable AI systems for enterprises. Experienced in international roles in Paris (France) and Denver (USA) contributing to multi-million-dollar projects, FinOps cost savings, and practical work with Kubernetes, Terraform (IaC), Generative AI, MCP servers, AI agents, and RAG optimization.",
+    bio: "Senior Cloud & AI Architect at Valtech, helping enterprises turn complex business challenges into scalable cloud and AI solutions. I design and deliver Google Cloud architectures, agentic AI systems and modern platforms, combining hands-on engineering with technical advisory and pre-sales experience. My background spans multi-cloud infrastructure, Kubernetes, Terraform and FinOps, with international experience in France and the United States.",
     
+    expertise: [
+        { title: "Agentic AI", skills: ["AI agents", "Gemini", "Vertex AI", "MCP", "RAG", "Evaluation"] },
+        { title: "Cloud Architecture", skills: ["Google Cloud", "AWS", "Oracle Cloud", "Networking", "Cloud migrations"] },
+        { title: "Platform Engineering", skills: ["Kubernetes", "Terraform", "Infrastructure as Code", "Automation"] },
+        { title: "Business & Strategy", skills: ["FinOps", "Pre-sales", "Technical advisory", "Workshops"] }
+    ],
+    projects: [
+        { title: "Colorado 14ers MCP App", description: "An MCP server for exploring Colorado mountain peaks, routes and weather through interactive ChatGPT widgets.", technologies: ["MCP", "Python", "React", "TypeScript"], links: [{ label: "GitHub", url: "https://github.com/jjjulllesss/14ers-mcp-openai-apps" }] },
+        { title: "DevFest Concierge", description: "A hands-on workshop for building a multi-agent conference assistant with Google CX Agent Studio, including external tools and evaluation.", technologies: ["Google Cloud", "CX Agent Studio", "Agentic AI"], links: [{ label: "Workshop guide", url: "https://jjjulllesss.github.io/devfest-2026/" }, { label: "GitHub", url: "https://github.com/jjjulllesss/devfest-2026" }] },
+        { title: "AI-powered video subtitling", description: "At Ateme, built a video subtitling workflow using Gemini models on Vertex AI.", technologies: ["Gemini", "Vertex AI", "Media"], links: [{ label: "Google Cloud customer story", url: "https://cloud.google.com/customers/ateme" }] }
+    ],
+
     // Career History
     // Each company can have multiple positions
     "career": [

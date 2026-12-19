@@ -332,6 +332,11 @@ function App() {
                   <MapPin className="h-4 w-4" />
                   {resumeData?.location || ''}
                 </p>
+                <div className="mb-4 print:hidden">
+                  <Button variant="outline" size="sm" onClick={() => window.print()}>
+                    <Download className="mr-2 h-4 w-4" /> Print / Save CV as PDF
+                  </Button>
+                </div>
                 <div className="flex flex-wrap gap-3 items-center">
                   {resumeData.socialLinks && Array.isArray(resumeData.socialLinks) && resumeData.socialLinks.map((link, index) => (
                     <a
@@ -378,6 +383,44 @@ function App() {
           </CardContent>
         </Card>
 
+        {/* Areas of Expertise */}
+        <Card className="mb-8">
+          <CardHeader><CardTitle>Areas of Expertise</CardTitle></CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            {resumeData.expertise.map(({ title, skills }) => (
+              <div key={title} className="rounded-md border p-4">
+                <h3 className="font-semibold mb-3">{title}</h3>
+                <div className="flex flex-wrap gap-2">
+                  {skills.map(skill => <Badge key={skill} variant="outline">{skill}</Badge>)}
+                </div>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+
+        {/* Featured Projects */}
+        <Card className="mb-8">
+          <CardHeader><CardTitle>Featured Projects</CardTitle></CardHeader>
+          <CardContent className="grid gap-4 sm:grid-cols-2">
+            {resumeData.projects.map(project => (
+              <article key={project.title} className="rounded-md border p-4 space-y-3">
+                <h3 className="font-semibold">{project.title}</h3>
+                <p className="text-sm text-muted-foreground">{project.description}</p>
+                <div className="flex flex-wrap gap-2">
+                  {project.technologies.map(tech => <Badge key={tech} variant="outline">{tech}</Badge>)}
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  {project.links.map(link => (
+                    <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="text-sm underline inline-flex items-center gap-1">
+                      {link.label}<ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </CardContent>
+        </Card>
+
         {/* Experience & Education Section */}
         <Card className="mb-8">
           <CardHeader>
@@ -403,7 +446,7 @@ function App() {
             </div>
           </CardHeader>
           <CardContent>
-            {experienceTab === 'experience' ? (
+            <div className={experienceTab === 'experience' ? '' : 'hidden print:block'}>
               <div className="space-y-8">
                 {resumeData.career && resumeData.career.length > 0 ? (
                   resumeData.career.map((company, companyIndex) => (
@@ -445,7 +488,9 @@ function App() {
                   <p className="text-sm text-muted-foreground">No experience listed.</p>
                 )}
               </div>
-            ) : (
+            </div>
+            <div className={experienceTab === 'education' ? '' : 'hidden print:block'}>
+              <h3 className="hidden print:block font-semibold mb-4 mt-6">Education</h3>
               <div className="space-y-8">
                 {resumeData.education && resumeData.education.length > 0 ? (
                   resumeData.education.map((edu, eduIndex) => (
@@ -488,12 +533,17 @@ function App() {
                   <p className="text-sm text-muted-foreground">No education listed.</p>
                 )}
               </div>
-            )}
+            </div>
           </CardContent>
         </Card>
 
+        {/* Print-only complete activity list */}
+        <section className="hidden print:block">
+          <h2 className="text-xl font-semibold mb-3">Activities</h2>
+          {getAllActivities.map(activity => <article key={activity.title + activity.date} className="mb-3 break-inside-avoid"><h3 className="font-semibold">{activity.title} — {formatDate(activity.date)}</h3><p className="text-sm">{activity.details}</p>{activity.link && <p className="text-xs break-all">{activity.link}</p>}</article>)}
+        </section>
         {/* My Activity Section */}
-        <Card>
+        <Card className="print:hidden">
           <CardHeader>
             <CardTitle>My Activity</CardTitle>
           </CardHeader>
@@ -531,9 +581,8 @@ function App() {
             </div>
 
             {/* Activities List */}
-            {loadingPosts ? (
-              <p className="text-sm text-muted-foreground">Loading activities...</p>
-            ) : filteredActivities.length > 0 ? (
+            {loadingPosts && <p className="text-sm text-muted-foreground print:hidden mb-3">Loading additional articles...</p>}
+            {filteredActivities.length > 0 ? (
               <>
                 <div className="space-y-6">
                   {paginatedActivities.map((activity, index) => (
