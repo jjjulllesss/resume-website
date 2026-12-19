@@ -7,7 +7,7 @@ export function inlineJson(value) {
   return JSON.stringify(value).replaceAll('<', '\\u003c')
 }
 
-export function profileMetadata({ name, role, bio, profileImage, socialLinks }) {
+export function profileMetadata({ name, role, bio, profileImage, socialLinks, employer }) {
   const title = `${name} | ${role}`
   const image = new URL(profileImage, siteUrl).href
   const portraitAlt = `Portrait of ${name}`
@@ -26,7 +26,8 @@ export function profileMetadata({ name, role, bio, profileImage, socialLinks }) 
       description: bio,
       url: siteUrl,
       image,
-      sameAs
+      sameAs,
+      ...(employer && { worksFor: { '@type': 'Organization', ...employer } })
     }
   }
 

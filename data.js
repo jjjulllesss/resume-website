@@ -7,11 +7,19 @@ const skiInstructorDiploma = {
     link: null
 }
 
+const valtech = {
+    name: "Valtech",
+    url: "https://www.valtech.com/",
+    description: "A global business transformation agency working across digital experience, commerce, data and AI.",
+    sameAs: ["https://www.linkedin.com/company/valtech/"]
+}
+
 // Resume Data - Update this file to maintain your resume
 const resumeData = {
     // Personal Information
     name: "Jules MERMET-HUSSON",
     role: "Senior Cloud & AI Architect",
+    employer: valtech,
     alternateRoles: ["AI Systems Builder", "GCP Specialist"],
     location: "Paris (France)",
     profileImage: "/Jules_Mermet-Husson.jpg", // Place your profile image in the public/ directory
@@ -67,7 +75,7 @@ const resumeData = {
     // Each company can have multiple positions
     "career": [
         {
-            "company": "Valtech",
+            "company": valtech.name,
             "logo": "/valtech.png",
             "positions": [
                 {

@@ -20,6 +20,7 @@ export default defineConfig({
     Sitemap({
       hostname: new URL(siteUrl).origin,
       dynamicRoutes: [],
+      exclude: ['/404'],
       generateRobotsTxt: false
     })
   ],
